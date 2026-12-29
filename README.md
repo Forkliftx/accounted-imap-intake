@@ -16,8 +16,11 @@ IMAP (993/TLS, poll var 60:e sek)
 Egenheter:
 
 - **Ingen exponerad port** — containern gör bara utgående anrop (IMAP + Accounted)
-- **Restart-säkert** — UID-baserat state; inga dubbelladdningar efter omstart
-- **Felkö** — misslyckade bilagor sparas på disk med metadata, tjänsten fortsätter
+- **Restart-säkert** — UID-baserat state med UIDVALIDITY-kontroll; inga
+d  dubbelladdningar efter omstart (serverns SHA-256-dedupe som extra skydd)
+- **Felkö** — misslyckade bilagor och otparsbara mejl sparas på disk med
+  metadata (uid, messageId), tjänsten fortsätter. OBS: felkön återbearbetas
+  INTE automatiskt — kontrollera den vid driftstörningar
 - **Minimal API-nyckel** — behöver bara `transactions:write`-scope, kan pin:as till ett företag
 
 ## Förutsättningar
